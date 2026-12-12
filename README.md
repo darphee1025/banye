@@ -2,6 +2,16 @@
 
 一个面向 Windows、macOS 和 Linux 的本地 Markdown 编辑器与 PDF 阅读器。使用 Electron 和 Milkdown，文件以普通 UTF-8 Markdown 保存，不需要账号。
 
+## 下载 Banye 0.2.1
+
+| 平台 | 安装版 | 免安装版 |
+| --- | --- | --- |
+| macOS（Apple Silicon） | [DMG · 97 MB](https://github.com/darphee1025/banye/releases/download/v0.2.1/Banye-0.2.1-arm64.dmg) | [ZIP · 93 MB](https://github.com/darphee1025/banye/releases/download/v0.2.1/Banye-0.2.1-arm64-mac.zip) |
+| Windows x64 | [Setup · 89 MB](https://github.com/darphee1025/banye/releases/download/v0.2.1/Banye-0.2.1-Windows-x64-Setup.exe) | [Portable · 81 MB](https://github.com/darphee1025/banye/releases/download/v0.2.1/Banye-0.2.1-Windows-x64-Portable.exe) |
+| Linux x64 | [DEB · 80 MB](https://github.com/darphee1025/banye/releases/download/v0.2.1/banye_0.2.1_amd64.deb) | [AppImage · 101 MB](https://github.com/darphee1025/banye/releases/download/v0.2.1/Banye-0.2.1.AppImage) |
+
+完整变更记录和所有下载文件见 [Banye 0.2.1 Release](https://github.com/darphee1025/banye/releases/tag/v0.2.1)。
+
 ## 功能
 
 - 用“打开”或 `⌘/Ctrl+O` 选择 PDF。每份 PDF 在独立窗口打开，可以对照查看多份手册并继续写 Markdown。
