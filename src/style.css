@@ -70,3 +70,26 @@ button { color: inherit; }
 .milkdown .editor li[data-item-type='task'] { list-style: none; }
 .milkdown .editor li[data-item-type='task'] > p:first-of-type { display: inline; }
 .milkdown-task-checkbox { margin: 0 8px 0 -22px; accent-color: var(--accent); }
+
+.tabs { flex: 0 0 38px; display: flex; gap: 2px; overflow-x: auto; background: var(--panel); border-bottom: 1px solid var(--line); padding: 3px 8px 0; }
+.tab { display: flex; flex: 0 0 auto; align-items: center; max-width: 210px; border-radius: 6px 6px 0 0; color: var(--muted); }
+.tab.active { background: var(--surface); color: var(--text); }
+.tab button { border: 0; background: transparent; color: inherit; cursor: pointer; }
+.tab-select { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; max-width: 170px; padding: 7px 8px; font-size: 12px; }
+.tab-close { padding: 4px 8px; font-size: 17px; }
+.tab-close:hover { color: var(--text); background: var(--soft); }
+
+.html-preview { display: inline-block; max-width: 100%; vertical-align: top; overflow-wrap: anywhere; }
+.html-preview div, .html-preview table { max-width: 100%; }
+.html-preview.html-block { display: block; width: 100%; }
+
+#recent-dialog { width: min(600px, 90vw); max-height: 75vh; border: 1px solid var(--line); border-radius: 10px; padding: 14px; background: var(--surface); color: var(--text); box-shadow: 0 10px 40px #0003; }
+#recent-dialog::backdrop { background: #0006; }
+.recent-header { display: flex; align-items: center; justify-content: space-between; padding: 0 6px; }
+.recent-header h2 { font-size: 16px; }
+.recent-header button { border: 0; background: none; color: var(--text); font-size: 22px; }
+#recent-list { max-height: 55vh; overflow: auto; }
+.recent-item { display: flex; flex-direction: column; gap: 4px; width: 100%; text-align: left; border: 0; border-radius: 6px; padding: 9px; background: transparent; color: var(--text); }
+.recent-item:hover { background: var(--soft); }
+.recent-item small { color: var(--muted); overflow-wrap: anywhere; }
+.recent-empty { color: var(--muted); padding: 12px; font-size: 13px; }

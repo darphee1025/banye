@@ -64,6 +64,8 @@ async function run() {
   fs.writeFileSync(extended, '\uFEFF' + sourceText);
   selection = extended;
   await click('open');
+  await until(() => evaluate("!document.querySelector('#visual').hidden && !document.querySelector('#notice').hidden"), 'default visual mode and warning');
+  await click('toggle');
   await until(() => evaluate("!document.querySelector('#source').hidden"), 'source mode');
   assert.equal(await evaluate("document.querySelector('#doc-name').textContent"), '扩展语法.md');
   await evaluate(`const input = document.getElementById('source');

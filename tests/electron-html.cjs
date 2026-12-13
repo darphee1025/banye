@@ -1,0 +1,37 @@
+const { app, dialog } = require('electron');
+const assert = require('node:assert/strict');
+const fs = require('node:fs');
+const os = require('node:os');
+const path = require('node:path');
+const { setTimeout: delay } = require('node:timers/promises');
+const dir = fs.mkdtempSync(path.join(os.tmpdir(), 'banye-html-'));
+app.setPath('userData', path.join(dir, 'profile'));
+const file = path.join(dir, '寄存器.md');
+const block = '<div style="font-family: Arial, Helvetica, sans-serif; color: #000;"><div style="display: flex; justify-content: space-between; gap: 40px;"><div>conf_sig</div><div><span>Address:</span><span>0<sub>H</sub></span></div></div></div>';
+const input = '# 4.1.1 conf_sig (0x00)\n\n' + block + '\n\n后续文字。\n';
+fs.writeFileSync(file, input);
+dialog.showOpenDialog = async () => ({ canceled: false, filePaths: [file] });
+const ready = new Promise(resolve => app.once('browser-window-created', (_, window) => resolve(window)));
+require('../electron/main.cjs');
+async function run() {
+  const w = await ready;
+  const evaluate = script => w.webContents.executeJavaScript(script);
+  const wait = async (fn, label) => { for (let i = 0; i < 150; i++) { if (await fn()) return; await delay(40); } throw Error('Timed out: ' + label); };
+  await wait(() => evaluate("!!document.querySelector('.ProseMirror')"), 'editor');
+  await evaluate("document.getElementById('open').click()");
+  await wait(() => evaluate("!!document.querySelector('.html-preview sub')"), 'HTML preview');
+  const rendered = await evaluate(`(() => { const p = document.querySelector('.html-preview'); const flex = [...p.querySelectorAll('div')].find(x => getComputedStyle(x).display === 'flex'); return { text: p.textContent, html: p.dataset.value, flex: !!flex, sub: p.querySelector('sub').textContent, width: p.getBoundingClientRect().width, available: p.parentElement.getBoundingClientRect().width }; })()`);
+  assert.equal(rendered.html, block);
+  assert.equal(rendered.flex, true);
+  assert.ok(rendered.width > rendered.available * 0.95, 'block HTML should use the available width');
+  assert.equal(rendered.sub, 'H');
+  assert.ok(!rendered.text.includes('<div'));
+  await evaluate("window.confirm = () => true; const p=[...document.querySelectorAll('.ProseMirror p')].find(x=>x.textContent==='后续文字。'); p.closest('[contenteditable]').focus(); getSelection().collapse(p.firstChild, p.textContent.length)");
+  await w.webContents.insertText('修改');
+  await evaluate("document.getElementById('save').click()");
+  await wait(() => fs.readFileSync(file, 'utf8').includes('后续文字。修改'), 'save');
+  assert.ok(fs.readFileSync(file, 'utf8').includes(block), 'original HTML preserved');
+  console.log('PASS: HTML layout rendered and original HTML preserved on save');
+}
+run().then(() => app.exit(0)).catch(error => { console.error(error); app.exit(1); });
+app.on('quit', () => fs.rmSync(dir, { recursive: true, force: true }));

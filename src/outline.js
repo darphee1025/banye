@@ -1,5 +1,6 @@
 import { unified } from 'unified';
 import remarkParse from 'remark-parse';
+import { readPreference, writePreference } from './preferences.js';
 
 const parser = unified().use(remarkParse);
 function plain(node) {
@@ -81,12 +82,11 @@ function initDivider(panel) {
 
 export function createOutline({ container, panel, toggle, visual, source, getMode }) {
   const layout = initDivider(panel);
-  let visible = true;
-  try { visible = localStorage.getItem('inkstone.outline') !== 'closed'; } catch { /* optional */ }
+  let visible = readPreference('banye.outline', 'inkstone.outline') !== 'closed';
   function setVisible(value) {
     visible = value; panel.hidden = !value; toggle.setAttribute('aria-expanded', String(value));
     if (visible) layout();
-    try { localStorage.setItem('inkstone.outline', value ? 'open' : 'closed'); } catch { /* optional */ }
+    writePreference('banye.outline', value ? 'open' : 'closed');
   }
   toggle.addEventListener('click', () => setVisible(!visible));
   setVisible(visible);

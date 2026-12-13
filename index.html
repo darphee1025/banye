@@ -10,7 +10,7 @@
   <header class="topbar" aria-label="编辑工具栏">
     <img class="brand" src="/banye.png" alt="Banye（半页）" title="Banye（半页）" width="32" height="32">
     <button id="outline-toggle" aria-expanded="true" title="显示或隐藏文档大纲">☰</button>
-    <button id="new" title="新建">新建</button><button id="open" title="打开 Markdown 文件">打开</button><button id="save" class="save" title="保存">保存</button>
+    <button id="new" title="新建">新建</button><button id="open" title="打开 Markdown 文件">打开</button><button id="recent" title="最近打开的文档">最近</button><button id="updates" title="检查更新">更新</button><button id="save" class="save" title="保存">保存</button>
     <span class="separator"></span>
     <select id="heading" aria-label="段落和标题" title="段落和标题"><option value="0">正文</option><option value="1">标题 1</option><option value="2">标题 2</option><option value="3">标题 3</option><option value="4">标题 4</option><option value="5">标题 5</option><option value="6">标题 6</option></select>
     <button data-format="bold" title="粗体"><b>B</b></button><button data-format="italic" title="斜体"><i>I</i></button><button data-format="strike" title="删除线"><s>S</s></button><button data-format="code" title="行内代码">&lt;/&gt;</button>
@@ -22,7 +22,9 @@
     <label class="theme-label"><span class="sr-only">主题</span><select id="theme" aria-label="选择主题"><option value="paper">纸白</option><option value="warm">暖纸</option><option value="dark">夜色</option></select></label>
     <button id="toggle" title="切换所见即所得与 Markdown 源码">源码模式</button>
   </header>
+  <dialog id="recent-dialog" aria-labelledby="recent-title"><div class="recent-header"><h2 id="recent-title">最近打开</h2><button id="recent-close" aria-label="关闭">×</button></div><div id="recent-list"></div></dialog>
   <dialog id="insert-dialog"><form method="dialog"><h2 id="dialog-title">插入链接</h2><label>地址<input id="dialog-url" type="text" required></label><label>文字或说明<input id="dialog-text" type="text"></label><div><button value="cancel" formnovalidate>取消</button><button value="ok">插入</button></div></form></dialog>
+  <nav id="tabs" class="tabs" role="tablist" aria-label="打开的文档"></nav>
   <div id="notice" class="notice" hidden></div>
   <div class="content-area">
   <aside id="outline" class="outline" aria-label="文档大纲"><div class="outline-heading">文档大纲</div><nav id="outline-list" aria-label="标题导航"></nav></aside>

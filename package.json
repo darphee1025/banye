@@ -1,7 +1,7 @@
 {
   "name": "banye",
   "productName": "Banye",
-  "version": "0.2.1",
+  "version": "0.3.0",
   "description": "A local Markdown editor and PDF reader for Windows, macOS and Linux.",
   "main": "electron/main.cjs",
   "type": "module",

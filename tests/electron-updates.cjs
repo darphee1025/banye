@@ -1,0 +1,33 @@
+const { app, dialog, net, shell } = require('electron');
+const assert = require('node:assert/strict');
+const fs = require('node:fs');
+const os = require('node:os');
+const path = require('node:path');
+const { setTimeout: delay } = require('node:timers/promises');
+const dir = fs.mkdtempSync(path.join(os.tmpdir(), 'banye-updates-'));
+app.setPath('userData', path.join(dir, 'profile'));
+let latest = 'v0.2.1'; let opened = ''; let messages = [];
+net.fetch = async () => ({ ok: true, json: async () => ({ tag_name: latest }) });
+shell.openExternal = async url => { opened = url; };
+dialog.showMessageBox = async (_, options) => { messages.push(options); return { response: 0 }; };
+const ready = new Promise(resolve => app.once('browser-window-created', (_, window) => resolve(window)));
+require('../electron/main.cjs');
+async function run() {
+  const window = await ready;
+  const js = script => window.webContents.executeJavaScript(script);
+  const wait = async (fn, label) => { for (let i = 0; i < 150; i++) { if (await fn()) return; await delay(40); } throw Error('Timed out: ' + label); };
+  await wait(() => js("!!document.querySelector('.ProseMirror')"), 'editor');
+  await js("document.getElementById('updates').click()");
+  await wait(() => messages.length === 1, 'current version');
+  assert.match(messages[0].message, /没有发现更高/);
+  assert.match(messages[0].detail, /0\.2\.1/);
+  await delay(100);
+  latest = 'v999.0.0';
+  await js("document.getElementById('updates').click()");
+  await wait(() => opened !== '', 'new release');
+  assert.equal(opened, 'https://github.com/darphee1025/banye/releases/tag/v999.0.0');
+  assert.match(messages[1].message, /999\.0\.0/);
+  console.log('PASS: update button, current version and release download link');
+}
+run().then(() => app.exit(0)).catch(error => { console.error(error); app.exit(1); });
+app.on('quit', () => fs.rmSync(dir, { recursive: true, force: true }));
